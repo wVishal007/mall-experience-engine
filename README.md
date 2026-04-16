@@ -1,49 +1,100 @@
-# Dubai Mall — Interactive Sales Deck
+# Mall Experience Engine
 
-A cinematic, non-linear web experience designed to replace traditional pitch decks for commercial real estate. Built for property leasing, brand partnerships, and event inquiries.
+A cinematic, interactive sales platform designed to replace traditional pitch decks for large-scale retail destinations.
+
+Built to help commercial teams close leasing, sponsorship, and event deals through an immersive, self-guided experience.
+
+## Live Demo
+
+[🔗 View Live Demo](https://mall-experience-engine.vercel.app/)
+
+---
+
+## Overview
+
+Premium commercial properties deserve more than static slides. This platform transforms property presentations into immersive digital experiences—letting prospective tenants, sponsors, and event planners explore retail destinations on their own terms.
+
+The result: stronger first impressions, faster decision cycles, and conversations that start at value rather than features.
+
+---
 
 ## Why This Exists
 
-Selling a premium property requires more than static slides. This deck immerses visitors in the Dubai Mall experience—letting them explore retail, luxury, dining, and events at their own pace. The goal: create desire before the first conversation.
+Commercial real estate sales workflows are fragmented. PDF decks, edited videos, and spreadsheet breakdowns rarely capture what makes a destination compelling. By the time prospects request a physical tour, many have already moved on.
+
+This platform solves that by:
+
+- Creating desire before the first sales call
+- Enabling independent evaluation of spaces and opportunities
+- Reducing back-and-forth through comprehensive self-service exploration
+- Positioning properties as premium, forward-thinking destinations
+
+---
+
+## Business Impact
+
+- Accelerate leasing conversions through immersive visualization
+- Enable brands to evaluate sponsorship opportunities independently
+- Position the property as a premium event platform
+- Reduce reliance on fragmented materials (PDFs, videos, spreadsheets)
+- Shorten decision cycles by empowering self-service exploration
+
+---
 
 ## Features
 
-- **Scroll-driven narrative** — Sections reveal as visitors explore, not as slides
-- **Animated statistics** — Key metrics animate on scroll for impact
-- **Interactive brand showcase** — Filterable retail and luxury directories
-- **Event booking** — Functional inquiry form with validation
-- **Premium performance** — Optimized images, smooth 60fps animations
+- **Scroll-driven narrative** — Sections reveal progressively as visitors explore, maintaining engagement without cognitive overload
+- **Animated statistics** — Key metrics animate on scroll, creating visual impact for high-value numbers
+- **Interactive brand showcase** — Filterable retail, luxury, and dining directories for targeted exploration
+- **Event booking system** — Functional inquiry form with validation for venue inquiries
+- **Performance-first architecture** — Optimized images, smooth 60fps animations, and lazy-loaded content
+
+---
+
+## Design Philosophy
+
+- **Minimal UI** — Clean interfaces inspired by Apple and Tesla that let content breathe
+- **Motion as guidance** — Subtle animations that direct attention and create flow
+- **Video-first storytelling** — Fullscreen video backgrounds that establish emotional context
+- **Clarity over decoration** — Every element serves a purpose; complexity yields to impact
+
+---
 
 ## Tech Stack
 
-| Layer     | Choice                  |
-| --------- | ----------------------- |
+| Layer | Choice |
+| ----- | ------ |
 | Framework | Next.js 14 (App Router) |
-| Styling   | Tailwind CSS            |
-| Animation | Framer Motion           |
-| Icons     | Lucide React            |
-| Images    | next/image              |
+| Styling | Tailwind CSS |
+| Animation | Framer Motion |
+| Icons | Lucide React |
+| Images | next/image |
+| Accessibility | Radix UI primitives |
+
+---
 
 ## Project Structure
 
 ```
-├── app/                    # Pages and layouts
-│   ├── layout.tsx          # Root layout with fonts
-│   ├── page.tsx            # Main landing page
-│   ├── globals.css         # Tailwind + custom properties
-│   └── events/page.tsx     # Dedicated events page
+├── app/
+│   ├── layout.tsx           # Root layout with fonts and providers
+│   ├── page.tsx             # Main landing page
+│   ├── globals.css          # Tailwind configuration + custom properties
+│   └── events/page.tsx     # Dedicated events inquiry page
 │
 ├── components/
-│   ├── ui/                 # Button, Card, Modal, Input, Select
-│   ├── navigation/         # Navbar, ScrollProgress
-│   ├── sections/           # Page sections (Hero, Overview, etc.)
-│   ├── loading/            # LoadingScreen
+│   ├── ui/                  # Reusable primitives (Button, Card, Modal, Input, Select)
+│   ├── navigation/          # Navbar, ScrollProgress indicator
+│   ├── sections/            # Page sections (Hero, Overview, Retail, etc.)
+│   ├── loading/             # LoadingScreen with brand animation
 │   └── Footer.tsx
 │
-├── hooks/                  # useInView, useAnimatedCounter, useScrollSpy
-├── data/                   # Content and configuration
-└── lib/                    # Utilities (cn helper)
+├── hooks/                   # useInView, useAnimatedCounter, useScrollSpy
+├── data/                    # Content configuration and static data
+└── lib/                     # Utilities (cn helper, constants)
 ```
+
+---
 
 ## Getting Started
 
@@ -52,7 +103,9 @@ npm install
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000).
+Open [http://localhost:3000](http://localhost:3000) to view the application.
+
+---
 
 ## Deployment
 
@@ -63,25 +116,45 @@ npm run build
 vercel deploy
 ```
 
-Or connect your GitHub repository to Vercel for automatic deployments.
+Or connect your GitHub repository to Vercel for automatic deployments on every push.
+
+---
+
+## Page Sections
+
+1. **Hero** — Fullscreen introduction with location context and primary CTAs
+2. **Overview** — Animated visitor and footprint statistics
+3. **Why This Property** — Location advantages, demographics, and footfall insights
+4. **Retail** — Brand grid with category filtering
+5. **Luxury** — Premium dark-theme showcase
+6. **Dining** — Culinary options with cuisine filters
+7. **Entertainment** — Attractions and featured experiences
+8. **Events** — Venue specifications and booking inquiry form
+
+---
 
 ## AI Usage Disclosure
 
-This project used AI tools (generative AI) to accelerate development and generate placeholder assets. Specifically:
+AI tools were used strategically to accelerate development:
 
-- **Placeholder visuals** — Unsplash images used for demonstration; production would use commissioned photography
-- **Scaffolding** — Initial component structure generated by AI, then refined
-- **Copy refinement** — AI-assisted content iteration
+- **Placeholder visuals** — Unsplash imagery for demonstration; production would use commissioned photography and official brand assets
+- **Scaffolding** — Initial component structure generated by AI, then manually refined for quality and coherence
+- **Copy iteration** — AI-assisted content exploration, with final copy manually curated
 
-Architecture decisions, UX flow, component design, and final code refinements were made manually to ensure quality and coherence.
+Architecture decisions, UX flow design, component architecture, and all code refinements were made manually to ensure quality and consistency with the design vision.
 
-## Sections
+---
 
-1. **Hero** — Fullscreen intro with location and CTAs
-2. **Overview** — Animated visitor and footprint stats
-3. **Why This Property** — Location, demographics, footfall insights
-4. **Retail** — Brand grid with category filtering
-5. **Luxury** — Premium dark-theme showcase
-6. **Dining** — Culinary options and cuisine filters
-7. **Entertainment** — Attractions and Dubai Fountain
-8. **Events** — Venue specs and booking inquiry form
+## Future Improvements
+
+- Personalization flows based on visitor type (retailer, sponsor, event planner)
+- Analytics dashboard for engagement metrics
+- Advanced event booking system with calendar integration
+- Enhanced mobile optimization with gesture-based navigation
+- A/B testing for section ordering and CTA placement
+
+---
+
+## License
+
+Private — All rights reserved
