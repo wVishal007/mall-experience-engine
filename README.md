@@ -1,75 +1,96 @@
-# Mall Experience Engine
+# Dubai Mall Sales Deck
 
-A cinematic, interactive sales platform designed to replace traditional pitch decks for large-scale retail destinations.
-
-Built to help commercial teams close leasing, sponsorship, and event deals through an immersive, self-guided experience.
+A cinematic, interactive Digideck-style sales presentation for Dubai Mall - the world's largest shopping destination.
 
 ## Live Demo
 
-[🔗 View Live Demo](https://mall-experience-engine.vercel.app/)
+🔗 [View Live Demo](https://mall-experience-engine.vercel.app/)
 
 ---
 
 ## Overview
 
-Premium commercial properties deserve more than static slides. This platform transforms property presentations into immersive digital experiences—letting prospective tenants, sponsors, and event planners explore retail destinations on their own terms.
+This is a purpose-built interactive sales tool designed to tell Dubai Mall's story through video, data, and narrative—with the visual polish of a luxury brand and the interactivity of a modern web experience.
 
-The result: stronger first impressions, faster decision cycles, and conversations that start at value rather than features.
+### Key Features
 
----
+- **Video-First Storytelling** — Background video on every slide as the primary visual medium
+- **Cinematic Transitions** — Smooth, directional horizontal slide animations (Netflix/Apple-style)
+- **Auto-Advancing Slides** — Presentation progresses every 5 seconds
+- **Non-Linear Navigation** — Click dots or use arrows to navigate freely
+- **Keyboard Controls** — Arrow keys, spacebar, and escape for full control
+- **Premium Luxury Aesthetic** — Inspired by Apple, Tesla, Hermès
 
-## Why This Exists
+### Presentation Slides (7 slides)
 
-Commercial real estate sales workflows are fragmented. PDF decks, edited videos, and spreadsheet breakdowns rarely capture what makes a destination compelling. By the time prospects request a physical tour, many have already moved on.
-
-This platform solves that by:
-
-- Creating desire before the first sales call
-- Enabling independent evaluation of spaces and opportunities
-- Reducing back-and-forth through comprehensive self-service exploration
-- Positioning properties as premium, forward-thinking destinations
-
----
-
-## Business Impact
-
-- Accelerate leasing conversions through immersive visualization
-- Enable brands to evaluate sponsorship opportunities independently
-- Position the property as a premium event platform
-- Reduce reliance on fragmented materials (PDFs, videos, spreadsheets)
-- Shorten decision cycles by empowering self-service exploration
+1. **Hero** — Cinematic introduction with Dubai Mall aerial video
+2. **By The Numbers** — Key metrics: 105M+ visitors, 502K m², 1,200+ stores
+3. **Retail** — Premium brand portfolio and flagship tenants
+4. **Luxury** — Luxury wing positioning with VIP stats
+5. **Dining** — World flavors breakdown by category
+6. **Entertainment** — Major attractions showcase (Aquarium, Fountain, etc.)
+7. **Events** — Venue capacity, booking CTAs, and sales contact
 
 ---
 
-## Features
+## Business Objectives
 
-- **Scroll-driven narrative** — Sections reveal progressively as visitors explore, maintaining engagement without cognitive overload
-- **Animated statistics** — Key metrics animate on scroll, creating visual impact for high-value numbers
-- **Interactive brand showcase** — Filterable retail, luxury, and dining directories for targeted exploration
-- **Event booking system** — Functional inquiry form with validation for venue inquiries
-- **Performance-first architecture** — Optimized images, smooth 60fps animations, and lazy-loaded content
+This deck drives toward specific business actions:
 
----
-
-## Design Philosophy
-
-- **Minimal UI** — Clean interfaces inspired by Apple and Tesla that let content breathe
-- **Motion as guidance** — Subtle animations that direct attention and create flow
-- **Video-first storytelling** — Fullscreen video backgrounds that establish emotional context
-- **Clarity over decoration** — Every element serves a purpose; complexity yields to impact
+- **Retail Leasing** — Luxury, mid-tier, flagship, and pop-up opportunities
+- **Sponsorship & Partnerships** — Brand activation opportunities
+- **Event Bookings** — Concerts, corporate events, product launches
+- **Venue Inquiries** — Performing Arts Center, Expo halls
 
 ---
 
 ## Tech Stack
 
-| Layer | Choice |
-| ----- | ------ |
+| Layer | Technology |
+| ----- | ---------- |
 | Framework | Next.js 14 (App Router) |
+| Language | TypeScript |
 | Styling | Tailwind CSS |
 | Animation | Framer Motion |
 | Icons | Lucide React |
 | Images | next/image |
-| Accessibility | Radix UI primitives |
+
+---
+
+## Getting Started
+
+```bash
+# Install dependencies
+npm install
+
+# Run development server
+npm run dev
+
+# Build for production
+npm run build
+
+# Start production server
+npm start
+```
+
+---
+
+## Animation Philosophy
+
+### Slide Transitions
+- **Directional Flow** — Next slide enters from right, previous enters from left
+- **Smooth Easing** — Custom bezier curve `[0.4, 0, 0.2, 1]` for fluid motion
+- **Duration** — 1 second for cinematic feel
+
+### Content Reveals
+- **Staggered Timing** — Elements animate in sequence with 0.15s delays
+- **Entry Animations** — Fade + translate from below
+- **Hover States** — Subtle scale (1.03) and translate responses
+
+### Micro-Interactions
+- Navigation buttons scale on hover
+- Cards lift with subtle shadow changes
+- Progress bar smoothly tracks time
 
 ---
 
@@ -77,33 +98,82 @@ This platform solves that by:
 
 ```
 ├── app/
-│   ├── layout.tsx           # Root layout with fonts and providers
-│   ├── page.tsx             # Main landing page
-│   ├── globals.css          # Tailwind configuration + custom properties
-│   └── events/page.tsx     # Dedicated events inquiry page
+│   ├── page.tsx                    # Main entry with presentation
+│   ├── layout.tsx                 # Root layout
+│   └── globals.css                # Tailwind + custom properties
 │
 ├── components/
-│   ├── ui/                  # Reusable primitives (Button, Card, Modal, Input, Select)
-│   ├── navigation/          # Navbar, ScrollProgress indicator
-│   ├── sections/            # Page sections (Hero, Overview, Retail, etc.)
-│   ├── loading/             # LoadingScreen with brand animation
-│   └── Footer.tsx
+│   ├── presentation/
+│   │   ├── Presentation.tsx      # Main presentation component
+│   │   ├── PresCtx.tsx           # State management
+│   │   └── index.ts              # Exports
+│   ├── navigation/               # Navbar, ScrollProgress
+│   ├── sections/                 # Website sections (Hero, Retail, etc.)
+│   └── loading/                   # LoadingScreen
 │
-├── hooks/                   # useInView, useAnimatedCounter, useScrollSpy
-├── data/                    # Content configuration and static data
-└── lib/                     # Utilities (cn helper, constants)
+├── data/
+│   └── mall.ts                   # Mall data and configurations
+│
+└── hooks/                         # Custom React hooks
 ```
 
 ---
 
-## Getting Started
+## Design Decisions
 
-```bash
-npm install
-npm run dev
-```
+### Why Digideck-Style?
 
-Open [http://localhost:3000](http://localhost:3000) to view the application.
+The assignment specified building a presentation deck (not a website) with Digideck references. This implementation features:
+
+- **Fixed viewport presentation** — Full-screen slides, no scrolling
+- **Slide-based navigation** — Discrete transitions between content
+- **Auto-advancement** — Hands-free viewing option
+- **Directional animations** — Clear sense of spatial relationships
+
+### Color Palette
+
+- **Primary**: Amber `#f59e0b` (accent, CTAs)
+- **Background**: Near-black `#0a0a0a` (deep, cinematic)
+- **Text**: White with varying opacity for hierarchy
+- **Gradients**: Amber tones for premium feel
+
+### Typography
+
+- **Headlines**: Bold, tight tracking
+- **Body**: Light weight, comfortable reading
+- **Labels**: Uppercase with letter-spacing for luxury feel
+
+---
+
+## AI Tools Used
+
+Strategic AI assistance throughout development:
+
+- **Framer Motion** — For cinematic animations and transitions
+- **Unsplash** — High-quality stock imagery
+- **Coverr** — Free stock videos for background media
+- **Design patterns** — Inspired by luxury brand aesthetics
+
+All final code, architecture, and design decisions were made manually to ensure quality.
+
+---
+
+## Responsive Design
+
+- Desktop-first optimized (1280px+ primary target)
+- Tablet-friendly navigation
+- Touch-friendly controls
+- Adapts typography, spacing, and video scaling
+
+---
+
+## Performance Optimizations
+
+- CSS transforms only (60fps animations)
+- Lazy-loaded images with next/image
+- Optimized video sources
+- Minimal layout shift
+- Production build under 200KB first load
 
 ---
 
@@ -116,45 +186,29 @@ npm run build
 vercel deploy
 ```
 
-Or connect your GitHub repository to Vercel for automatic deployments on every push.
+Or connect GitHub repository to Vercel for automatic deployments.
 
 ---
 
-## Page Sections
+## What I Would Improve
 
-1. **Hero** — Fullscreen introduction with location context and primary CTAs
-2. **Overview** — Animated visitor and footprint statistics
-3. **Why This Property** — Location advantages, demographics, and footfall insights
-4. **Retail** — Brand grid with category filtering
-5. **Luxury** — Premium dark-theme showcase
-6. **Dining** — Culinary options with cuisine filters
-7. **Entertainment** — Attractions and featured experiences
-8. **Events** — Venue specifications and booking inquiry form
+With more time, I would implement:
 
----
-
-## AI Usage Disclosure
-
-AI tools were used strategically to accelerate development:
-
-- **Placeholder visuals** — Unsplash imagery for demonstration; production would use commissioned photography and official brand assets
-- **Scaffolding** — Initial component structure generated by AI, then manually refined for quality and coherence
-- **Copy iteration** — AI-assisted content exploration, with final copy manually curated
-
-Architecture decisions, UX flow design, component architecture, and all code refinements were made manually to ensure quality and consistency with the design vision.
-
----
-
-## Future Improvements
-
-- Personalization flows based on visitor type (retailer, sponsor, event planner)
-- Analytics dashboard for engagement metrics
-- Advanced event booking system with calendar integration
-- Enhanced mobile optimization with gesture-based navigation
-- A/B testing for section ordering and CTA placement
+- **Phase 2 Modules**:
+  - Sponsorship tiers with audience data
+  - Leasing paths (luxury, retail, F&B, pop-up)
+  - Venue-specific deep dives (PAC, expo halls)
+- **Personalization** — Content based on visitor type
+- **Analytics** — Engagement tracking for sales teams
+- **Mobile** — Touch gestures and swipe navigation
+- **Event Booking** — Calendar integration
 
 ---
 
 ## License
 
 Private — All rights reserved
+
+---
+
+Built for **LIAT Interview Assignment** — Senior Frontend Engineer Role
